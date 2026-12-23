@@ -1,0 +1,65 @@
+/* Ambil font Inter dari Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Reset: hapus jarak bawaan browser, ukuran sudah termasuk padding dan garis */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Simpanan warna dan ukuran, tinggal ubah di sini */
+:root {
+  /* Latar halaman, latar lapisan, latar kartu */
+  --bg: #0d0f14; --surface: #161a23; --card: #1e2330;
+  /* Garis tepi, kuning andalan, warna tulisan */
+  --border: #2a3045; --accent: #e8b800; --text: #f0f2f7;
+  /* Tulisan redup, kelengkungan sudut */
+  --muted: #8a93a8; --radius: 14px;
+  /* Font utama plus cadangannya */
+  --font: 'Inter', system-ui, sans-serif;
+}
+
+/* Gulirnya halus */
+html { scroll-behavior: smooth; }
+
+/* Tampilan dasar halaman: warna latar, warna tulisan, font, ukuran, jarak baris, tinggi minimal selayar */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* Menu atas */
+.navbar {
+  /* Berjajar ke samping, ujung ke ujung, rata tengah */
+  display: flex; align-items: center; justify-content: space-between;
+  /* Jarak dalam */
+  padding: 18px 48px;
+  /* Latar gelap agak tembus */
+  background: rgba(13, 15, 20, 0.85);
+  /* Belakangnya dibuat buram */
+  backdrop-filter: blur(10px);
+  /* Garis bawah tipis */
+  border-bottom: 1px solid var(--border);
+  /* Nempel di atas saat digulir, selalu paling depan */
+  position: sticky; top: 0; z-index: 100;
+}
+/* Logo dan nama sejajar, tanpa garis bawah */
+.navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+/* Logo bulat 44px dengan bingkai kuning */
+.navbar-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+/* Nama toko: besar, tebal, huruf agak rapat */
+.navbar-brand span { font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+/* Bagian Wheels kuning dan tidak miring */
+.navbar-brand span em { color: var(--accent); font-style: normal; }
+/* Slogan: kecil, redup, huruf kapital berjarak */
+.navbar-tagline { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Bagian bawah: garis atas, rata tengah, kecil dan redup */
+.footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; font-size: 0.8rem; color: var(--muted); }
+
+/* Khusus layar HP */
+@media (max-width: 600px) {
+  /* Jarak menu dikecilkan */
+  .navbar { padding: 14px 20px; }
+}

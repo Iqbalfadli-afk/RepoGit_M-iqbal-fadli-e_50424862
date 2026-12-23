@@ -1,0 +1,63 @@
+/* Pembungkus detail */
+.detail-wrapper {
+  /* Lebar maksimal, posisi di tengah, jarak dalam */
+  max-width: 780px; margin: 60px auto 80px; padding: 0 24px;
+  /* Disusun ke bawah, rata tengah, ada sela */
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+}
+/* Kotak foto */
+.detail-img-box {
+  /* Latar gelap, garis tepi, sudut lengkung */
+  background: #111420; border: 1px solid var(--border); border-radius: var(--radius);
+  /* Jarak dalam, foto pas di tengah, selebar penuh */
+  padding: 40px; display: flex; align-items: center; justify-content: center; width: 100%;
+}
+/* Foto velg */
+.detail-img-box img {
+  /* Maksimal 320px, tidak gepeng */
+  max-width: 320px; width: 100%; object-fit: contain;
+  /* Bayangan kekuningan */
+  filter: drop-shadow(0 8px 24px rgba(232, 184, 0, 0.18));
+}
+/* Kotak keterangan */
+.detail-info {
+  /* Selebar penuh, latar dan garis tepi */
+  width: 100%; background: var(--card); border: 1px solid var(--border);
+  /* Sudut lengkung, jarak dalam */
+  border-radius: var(--radius); padding: 32px 36px;
+}
+/* Nama produk: besar dan tebal */
+.detail-info h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; }
+/* Harga: paling besar, kuning, diberi jarak */
+.detail-price { font-size: 1.9rem; font-weight: 800; color: var(--accent); margin: 12px 0 24px; }
+/* Tabel penuh, garisnya menyatu, jarak bawah */
+.spec-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+/* Garis pemisah antar baris */
+.spec-table tr + tr td { border-top: 1px solid var(--border); }
+/* Jarak dan ukuran isi tabel */
+.spec-table td { padding: 10px 0; font-size: 0.9rem; }
+/* Kolom judul redup */
+.spec-table td:first-child { color: var(--muted); width: 44%; }
+/* Kolom isi tebal dan terang */
+.spec-table td:last-child { font-weight: 600; color: var(--text); }
+/* Tombol kembali */
+.btn-back {
+  /* Panah dan teks sejajar */
+  display: inline-flex; align-items: center; gap: 8px;
+  /* Jarak dalam, sudut lengkung */
+  padding: 11px 24px; border-radius: 8px;
+  /* Tanpa latar, cuma garis tepi */
+  background: transparent; border: 1px solid var(--border);
+  /* Tulisan redup, agak kecil, tebal */
+  color: var(--muted); font-size: 0.88rem; font-weight: 600;
+  /* Tanpa garis bawah, warna berubahnya halus, jarak atas */
+  text-decoration: none; transition: border-color 0.2s, color 0.2s; margin-top: 4px;
+}
+/* Saat disorot jadi kuning */
+.btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Khusus layar HP */
+@media (max-width: 600px) {
+  /* Jarak dalam dikecilkan */
+  .detail-info { padding: 24px 20px; }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Awal halaman, bahasanya Indonesia -->
+<html lang="id">
+<!-- Bagian kepala: pengaturan yang tidak tampil di layar -->
+<head>
+  <!-- Biar huruf dan simbol terbaca benar -->
+  <meta charset="UTF-8">
+  <!-- Biar pas dibuka di HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Judul di tab browser -->
+  <title>VelocityWheels — Cool And Safety</title>
+  <!-- Gaya umum (dipakai semua halaman) -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- Gaya khusus beranda -->
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<!-- Isi halaman yang kelihatan -->
+<body>
+
+  <!-- Menu atas -->
+  <nav class="navbar">
+    <!-- Logo + nama toko, diklik balik ke beranda -->
+    <a href="index.html" class="navbar-brand">
+      <!-- Gambar logo -->
+      <img src="assets/img/logo.png" alt="Logo VelocityWheels">
+      <!-- Pembungkus tulisan nama -->
+      <div>
+        <!-- Nama toko, kata Wheels diwarnai -->
+        <span>Velocity<em>Wheels</em></span>
+      </div>
+    </a>
+    <!-- Slogan -->
+    <span class="navbar-tagline">Cool &amp; Safety</span>
+  </nav>
+
+  <!-- Spanduk pembuka -->
+  <section class="hero">
+    <!-- Judul besar -->
+    <h1>Premium <span>Velg Racing</span><br>Untuk Tampilan Terbaik</h1>
+    <!-- Kalimat penjelas -->
+    <p>Koleksi velg aftermarket pilihan — ringan, kuat, dan siap pakai di jalanan.</p>
+  </section>
+
+  <!-- Isi utama -->
+  <main>
+    <!-- Area cari, filter, dan urutkan -->
+    <section class="toolbar" aria-label="Pencarian dan filter produk">
+      <!-- Baris pencarian -->
+      <div class="toolbar-top">
+        <!-- Kotak pencarian -->
+        <div class="search-box">
+          <!-- Ikon kaca pembesar -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <!-- Lingkaran lensa -->
+            <circle cx="11" cy="11" r="7"></circle>
+            <!-- Gagang -->
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <!-- Tempat mengetik kata kunci -->
+          <input type="search" id="searchInput" placeholder="Cari velg, brand, atau model…" autocomplete="off" aria-label="Cari produk">
+          <!-- Tombol silang buat hapus ketikan -->
+          <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian">&times;</button>
+        </div>
+      </div>
+
+      <!-- Tombol merek, diisi lewat JavaScript -->
+      <div class="filter-chips" id="brandChips" role="group" aria-label="Filter brand"></div>
+
+      <!-- Baris jumlah hasil dan urutan -->
+      <div class="toolbar-meta">
+        <!-- Teks jumlah produk yang tampil -->
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <!-- Pilihan urutan -->
+        <label class="sort-box">
+          Urutkan
+          <!-- Daftar pilihannya -->
+          <select id="sortSelect">
+            <!-- Urutan asli -->
+            <option value="default">Unggulan</option>
+            <!-- Dari paling murah -->
+            <option value="termurah">Harga terendah</option>
+            <!-- Dari paling mahal -->
+            <option value="termahal">Harga tertinggi</option>
+            <!-- Sesuai abjad -->
+            <option value="nama">Nama A–Z</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Kartu produk muncul di sini -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- Muncul kalau pencarian tidak ketemu -->
+    <div class="empty-state" id="emptyState" hidden>
+      <!-- Judul pesan -->
+      <h2>Tidak ada produk yang cocok</h2>
+      <!-- Saran buat pengunjung -->
+      <p>Coba kata kunci lain atau ubah filter brand.</p>
+      <!-- Balikin semua filter -->
+      <button type="button" class="btn-reset" id="resetFilter">Reset filter</button>
+    </div>
+
+    <!-- Cadangan kalau JavaScript dimatikan -->
+    <noscript>
+      <!-- Kotak pesan -->
+      <div class="empty-state">
+        <!-- Judul pesan -->
+        <h2>JavaScript nonaktif</h2>
+        <!-- Penjelasan -->
+        <p>Aktifkan JavaScript untuk melihat katalog lengkap.</p>
+        <!-- Daftar link manual -->
+        <p>
+          <!-- Link ke Enkei -->
+          <a href="detail.html?id=enkei">Enkei RPF1</a> ·
+          <!-- Link ke Rays -->
+          <a href="detail.html?id=te37">Rays TE37</a> ·
+          <!-- Link ke Weds -->
+          <a href="detail.html?id=sa27r">Weds SA27R</a> ·
+          <!-- Link ke BBS -->
+          <a href="detail.html?id=bbslm">BBS LM</a>
+        </p>
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Bagian bawah halaman -->
+  <footer class="footer">
+    <!-- Tulisan hak cipta -->
+    &copy; 2025 VelocityWheels · Semua harga sudah termasuk PPN
+  </footer>
+
+  <!-- Fungsi ambil data dan format rupiah (harus dimuat duluan) -->
+  <script src="js/products.js"></script>
+  <!-- Cara kerja beranda -->
+  <script src="js/index.js"></script>
+</body>
+</html>

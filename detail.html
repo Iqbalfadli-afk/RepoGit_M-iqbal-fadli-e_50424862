@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Awal halaman, bahasanya Indonesia -->
+<html lang="id">
+<!-- Bagian kepala: pengaturan yang tidak tampil di layar -->
+<head>
+  <!-- Biar huruf dan simbol terbaca benar -->
+  <meta charset="UTF-8">
+  <!-- Biar pas dibuka di HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Judul di tab browser -->
+  <title>Detail Produk — VelocityWheels</title>
+  <!-- Gaya umum (dipakai semua halaman) -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- Gaya khusus halaman detail -->
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<!-- Isi halaman yang kelihatan -->
+<body>
+
+  <!-- Menu atas -->
+  <nav class="navbar">
+    <!-- Logo + nama toko, diklik balik ke beranda -->
+    <a href="index.html" class="navbar-brand">
+      <!-- Gambar logo -->
+      <img src="assets/img/logo.png" alt="Logo VelocityWheels">
+      <!-- Pembungkus tulisan nama -->
+      <div>
+        <!-- Nama toko, kata Wheels diwarnai -->
+        <span>Velocity<em>Wheels</em></span>
+      </div>
+    </a>
+    <!-- Slogan -->
+    <span class="navbar-tagline">Cool &amp; Safety</span>
+  </nav>
+
+  <!-- Isi utama -->
+  <main>
+    <!-- Pembungkus halaman detail -->
+    <div class="detail-wrapper">
+      <!-- Kotak foto -->
+      <div class="detail-img-box">
+        <!-- Fotonya, diisi JavaScript -->
+        <img id="detailImage" alt="">
+      </div>
+
+      <!-- Kotak keterangan -->
+      <div class="detail-info">
+        <!-- Nama produk -->
+        <h1 id="detailTitle"></h1>
+        <!-- Harga -->
+        <p class="detail-price" id="detailPrice"></p>
+        <!-- Tabel spesifikasi -->
+        <table class="spec-table">
+          <!-- Barisnya diisi JavaScript -->
+          <tbody id="specTable"></tbody>
+        </table>
+        <!-- Tombol kembali -->
+        <a href="index.html" class="btn-back">&#8592; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bagian bawah halaman -->
+  <footer class="footer">
+    <!-- Tulisan hak cipta -->
+    &copy; 2025 VelocityWheels · Semua harga sudah termasuk PPN
+  </footer>
+
+  <!-- Fungsi ambil data dan format rupiah -->
+  <script src="js/products.js"></script>
+  <!-- Cara kerja halaman detail -->
+  <script src="js/detail.js"></script>
+</body>
+</html>

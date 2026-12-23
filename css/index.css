@@ -1,0 +1,189 @@
+/* Spanduk: rata tengah, jarak dalam */
+.hero { text-align: center; padding: 72px 24px 36px; }
+/* Judul besar, ukurannya ikut lebar layar, tebal dan rapat */
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+/* Bagian judul yang kuning */
+.hero h1 span { color: var(--accent); }
+/* Kalimat penjelas: redup, dibatasi lebarnya, di tengah */
+.hero p { margin-top: 14px; font-size: 1.05rem; color: var(--muted); max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* Area cari dan filter */
+.toolbar {
+  /* Lebar maksimal dan di tengah */
+  max-width: 1100px; margin: 0 auto 26px; padding: 0 32px;
+  /* Disusun ke bawah dengan sela */
+  display: flex; flex-direction: column; gap: 14px;
+}
+/* Baris cari, boleh turun kalau sempit */
+.toolbar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Kotak cari, jadi patokan posisi ikon */
+.search-box { position: relative; flex: 1 1 280px; }
+/* Ikon kaca pembesar */
+.search-box svg {
+  /* Ditaruh di kiri, pas tengah tinggi */
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  /* Ukuran, warna redup, tidak bisa diklik */
+  width: 16px; height: 16px; color: var(--muted); pointer-events: none;
+}
+/* Tempat ketik */
+.search-box input {
+  /* Selebar penuh, kiri kanan diberi ruang buat ikon */
+  width: 100%; padding: 12px 40px 12px 40px;
+  /* Latar, garis, sudut */
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  /* Warna dan font tulisan */
+  color: var(--text); font: inherit; font-size: 0.9rem;
+  /* Perubahan warna dibuat halus */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Warna teks petunjuk */
+.search-box input::placeholder { color: var(--muted); }
+/* Saat diketik, garisnya menyala kuning */
+.search-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232, 184, 0, 0.12); }
+/* Sembunyikan silang bawaan browser */
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+/* Tombol silang */
+.search-clear {
+  /* Ditaruh di kanan, pas tengah */
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  /* Kecil, awalnya disembunyikan */
+  width: 26px; height: 26px; display: none; align-items: center; justify-content: center;
+  /* Bulat, polos, redup */
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted);
+  /* Ukuran tanda silang, kursor tangan */
+  font-size: 1rem; line-height: 1; cursor: pointer;
+}
+/* Saat disorot jadi terang */
+.search-clear:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+/* Silang muncul kalau sudah ada ketikan */
+.search-box.has-value .search-clear { display: flex; }
+
+/* Deretan tombol merek */
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Tombol merek */
+.chip {
+  /* Jarak dalam, bentuk lonjong */
+  padding: 7px 14px; border-radius: 999px;
+  /* Garis tepi, tanpa latar */
+  border: 1px solid var(--border); background: transparent;
+  /* Tulisan redup, kecil, tebal */
+  color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 600;
+  /* Kursor tangan, perubahan halus */
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+/* Disorot jadi kuning */
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+/* Merek yang dipilih diisi kuning */
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #14161d; }
+
+/* Baris jumlah dan urutan, di ujung kiri kanan */
+.toolbar-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+/* Teks jumlah hasil */
+.result-count { font-size: 0.8rem; color: var(--muted); }
+/* Label urutkan sejajar pilihannya */
+.sort-box { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+/* Kotak pilihan urutan */
+.sort-box select {
+  /* Latar, garis, sudut */
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  /* Warna, jarak, font */
+  color: var(--text); padding: 8px 10px; font: inherit; font-size: 0.8rem;
+  /* Kursor tangan, perubahan halus */
+  cursor: pointer; transition: border-color 0.2s;
+}
+/* Saat dipilih garisnya kuning */
+.sort-box select:focus { outline: none; border-color: var(--accent); }
+
+/* Susunan kartu */
+.product-grid {
+  /* Kolom otomatis, minimal 220px */
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* Sela antar kartu, lebar maksimal, di tengah */
+  gap: 24px; max-width: 1100px; margin: 0 auto 80px; padding: 0 32px;
+}
+/* Sembunyikan kalau kosong */
+.product-grid[hidden] { display: none; }
+/* Kartu produk */
+.product-card {
+  /* Latar, garis, sudut */
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  /* Isi tidak keluar sudut, gerakan halus */
+  overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  /* Sebagai link tanpa garis bawah, isi disusun ke bawah */
+  text-decoration: none; color: inherit; display: flex; flex-direction: column;
+  /* Muncul pelan-pelan */
+  animation: card-in 0.35s ease both;
+}
+/* Kartu yang tidak cocok filter disembunyikan */
+.product-card[hidden] { display: none; }
+/* Disorot: kartu naik, garis kuning, ada bayangan */
+.product-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 12px 32px rgba(232, 184, 0, 0.12); }
+/* Area foto */
+.product-card-img {
+  /* Latar gelap, foto di tengah */
+  background: #111420; display: flex; align-items: center; justify-content: center;
+  /* Jarak dalam dan garis bawah */
+  padding: 28px 20px; border-bottom: 1px solid var(--border);
+}
+/* Ukuran foto, tidak gepeng, gerakan halus */
+.product-card-img img { width: 160px; height: 160px; object-fit: contain; transition: transform 0.3s ease; }
+/* Disorot: foto membesar dan miring sedikit */
+.product-card:hover .product-card-img img { transform: scale(1.06) rotate(-2deg); }
+/* Area tulisan, mengisi sisa ruang */
+.product-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+/* Nama produk */
+.product-card-body h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+/* Info singkat */
+.product-card-body .spec { font-size: 0.8rem; color: var(--muted); }
+/* Harga, selalu di paling bawah kartu */
+.product-card-body .price { margin-top: auto; padding-top: 12px; font-size: 1.1rem; font-weight: 800; color: var(--accent); }
+
+/* Animasi muncul */
+@keyframes card-in {
+  /* Mulai dari tidak kelihatan */
+  from { opacity: 0; }
+  /* Sampai kelihatan penuh */
+  to { opacity: 1; }
+}
+
+/* Kotak pesan kosong */
+.empty-state {
+  /* Lebar, posisi, jarak */
+  max-width: 1100px; margin: 0 auto 80px; padding: 48px 24px;
+  /* Garis putus-putus */
+  border: 1px dashed var(--border); border-radius: var(--radius);
+  /* Rata tengah, redup */
+  text-align: center; color: var(--muted);
+}
+/* Sembunyikan kalau tidak perlu */
+.empty-state[hidden] { display: none; }
+/* Judul pesan */
+.empty-state h2 { font-size: 1.1rem; color: var(--text); margin-bottom: 6px; }
+/* Isi pesan */
+.empty-state p { font-size: 0.85rem; margin-bottom: 18px; }
+/* Link kuning */
+.empty-state a { color: var(--accent); text-decoration: none; }
+/* Link bergaris bawah saat disorot */
+.empty-state a:hover { text-decoration: underline; }
+/* Tombol reset */
+.btn-reset {
+  /* Jarak, sudut, garis kuning */
+  padding: 10px 22px; border-radius: 8px; border: 1px solid var(--accent);
+  /* Tanpa latar, tulisan kuning */
+  background: transparent; color: var(--accent);
+  /* Font dan kursor tangan */
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  /* Perubahan warna halus */
+  transition: background 0.2s, color 0.2s;
+}
+/* Disorot jadi kuning penuh */
+.btn-reset:hover { background: var(--accent); color: #14161d; }
+
+/* Khusus layar HP */
+@media (max-width: 600px) {
+  /* Sela kartu dikecilkan */
+  .product-grid { padding: 0 16px; gap: 16px; }
+  /* Jarak pinggir dikecilkan */
+  .toolbar { padding: 0 16px; }
+}

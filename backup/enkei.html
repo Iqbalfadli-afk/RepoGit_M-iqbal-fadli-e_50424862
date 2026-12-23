@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENKEI RPF1 WHITE — VelocityWheels</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14; --card: #1e2330; --border: #2a3045;
+      --accent: #e8b800; --text: #f0f2f7; --muted: #8a93a8;
+      --radius: 14px; --font: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.65; min-height: 100vh; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(13,15,20,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .navbar-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .navbar-brand span { font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+    .navbar-brand span em { color: var(--accent); font-style: normal; }
+    .navbar-tagline { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* DETAIL */
+    .detail-wrapper { max-width: 780px; margin: 60px auto 80px; padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+    .detail-img-box { background: #111420; border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; display: flex; align-items: center; justify-content: center; width: 100%; }
+    .detail-img-box img { max-width: 320px; width: 100%; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(232,184,0,0.18)); }
+    .detail-info { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 36px; }
+    .detail-info h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; }
+    .detail-price { font-size: 1.9rem; font-weight: 800; color: var(--accent); margin: 12px 0 24px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+    .spec-table tr + tr td { border-top: 1px solid var(--border); }
+    .spec-table td { padding: 10px 0; font-size: 0.9rem; }
+    .spec-table td:first-child { color: var(--muted); width: 44%; }
+    .spec-table td:last-child { font-weight: 600; color: var(--text); }
+    .btn-back { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 8px; background: transparent; border: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: border-color 0.2s, color 0.2s; margin-top: 4px; }
+    .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; font-size: 0.8rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .navbar { padding: 14px 20px; }
+      .detail-info { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <img src="Gemini_Generated_Image_jqu5atjqu5atjqu5.png" alt="Logo">
+      <div>
+        <span>Velocity<em>Wheels</em></span>
+      </div>
+    </a>
+    <span class="navbar-tagline">Cool &amp; Safety</span>
+  </nav>
+
+  <main>
+    <div class="detail-wrapper">
+
+      <div class="detail-img-box">
+        <img src="ENKEI-RPF1-SP-144-WEB__15316.png" alt="ENKEI RPF1 WHITE">
+      </div>
+
+      <div class="detail-info">
+        <h1>ENKEI RPF1 — WHITE</h1>
+        <p class="detail-price">Rp 18.000.000</p>
+
+        <table class="spec-table">
+          <tr><td>Brand</td><td>Enkei</td></tr>
+          <tr><td>Model</td><td>RPF1 SP</td></tr>
+          <tr><td>Warna</td><td>White</td></tr>
+          <tr><td>Lebar Velg</td><td>7 – 9.5 inci</td></tr>
+          <tr><td>Ukuran Ring</td><td>Ring 18</td></tr>
+        </table>
+
+        <a href="index.html" class="btn-back">&#8592; Kembali ke Beranda</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 VelocityWheels · Semua harga sudah termasuk PPN
+  </footer>
+
+</body>
+</html>
